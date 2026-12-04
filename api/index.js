@@ -4,6 +4,7 @@ import mongoose from 'mongoose';
 import { createHmac, timingSafeEqual } from 'crypto';
 import { getSummary, getTimezoneDistribution, getCallHealth, getQuestionEngagement } from './controllers/analyticsController.js';
 import { getUsers, getUserDetails } from './controllers/userController.js';
+import { getLetterAnalytics, getLetterCouples, getLetterCoupleDetails } from './controllers/letterController.js';
 
 dotenv.config();
 const MONGODB_URI = process.env.MONGODB_URI;
@@ -186,6 +187,9 @@ app.get('/api/analytics/summary', getSummary);
 app.get('/api/analytics/users/timezones', getTimezoneDistribution);
 app.get('/api/analytics/calls', getCallHealth);
 app.get('/api/analytics/questions', getQuestionEngagement);
+app.get('/api/analytics/letters', getLetterAnalytics);
+app.get('/api/analytics/letters/couples', getLetterCouples);
+app.get('/api/analytics/letters/couples/:coupleId', getLetterCoupleDetails);
 app.get('/api/analytics/users', getUsers);
 app.get('/api/analytics/users/:id', getUserDetails);
 

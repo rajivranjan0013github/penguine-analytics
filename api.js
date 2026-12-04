@@ -86,6 +86,25 @@ export const fetchQuestionEngagement = async (range) => {
     return res.json();
 };
 
+export const fetchLetterAnalytics = async (days) => {
+    const res = await secureFetch(`/api/analytics/letters?days=${days}`);
+    if (!res.ok) throw new Error('Failed to fetch letter analytics');
+    return res.json();
+};
+
+export const fetchLetterCouples = async ({ page = 1, limit = 20, search = '', sort = 'recent' } = {}) => {
+    const params = new URLSearchParams({ page, limit, search, sort });
+    const res = await secureFetch(`/api/analytics/letters/couples?${params}`);
+    if (!res.ok) throw new Error('Failed to fetch letter couples');
+    return res.json();
+};
+
+export const fetchLetterCoupleDetails = async (coupleId) => {
+    const res = await secureFetch(`/api/analytics/letters/couples/${encodeURIComponent(coupleId)}`);
+    if (!res.ok) throw new Error('Failed to fetch couple letters');
+    return res.json();
+};
+
 export const fetchUsers = async (page = 1, limit = 15, search = '', country = '') => {
     let url = `/api/analytics/users?page=${page}&limit=${limit}&search=${encodeURIComponent(search)}`;
     if (country) {

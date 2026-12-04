@@ -11,7 +11,9 @@ import {
   PanelLeftClose,
   PanelLeftOpen,
   Video,
-  MessageSquare
+  MessageSquare,
+  Mail,
+  Heart
 } from 'lucide-react';
 import { logout, verifyCredentials, verifySession } from './api';
 
@@ -21,6 +23,9 @@ const Demography = lazy(() => import('./Demography.jsx'));
 const CountryUserList = lazy(() => import('./CountryUserList.jsx'));
 const VideoCallHealth = lazy(() => import('./VideoCallHealth.jsx'));
 const QuestionEngagement = lazy(() => import('./QuestionEngagement.jsx'));
+const Letters = lazy(() => import('./Letters.jsx'));
+const LetterCouples = lazy(() => import('./LetterCouples.jsx'));
+const LetterCoupleDetail = lazy(() => import('./LetterCoupleDetail.jsx'));
 
 function App() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
@@ -181,6 +186,8 @@ function App() {
     { path: '/', icon: LayoutDashboard, label: 'Analytics Hub' },
     { path: '/users', icon: UsersIcon, label: 'User List' },
     { path: '/question-engagement', icon: MessageSquare, label: 'Questions' },
+    { path: '/letters', icon: Mail, label: 'Letters' },
+    { path: '/letter-couples', icon: Heart, label: 'Letter Couples' },
     { path: '/global-reach', icon: Globe2, label: 'Demography' },
     { path: '/call-health', icon: Video, label: 'Call Health' },
     { path: '/settings', icon: Settings, label: 'Settings' },
@@ -382,6 +389,15 @@ function App() {
         <Suspense fallback={<div className="min-h-[calc(100vh-70px)] bg-slate-50" aria-label="Loading page" />}>
           {pathname === '/call-health' && <VideoCallHealth />}
           {pathname === '/question-engagement' && <QuestionEngagement />}
+          {pathname === '/letters' && <Letters navigate={navigate} />}
+          {pathname === '/letter-couples' && <LetterCouples navigate={navigate} />}
+          {pathname.startsWith('/letter-couples/') && (
+            <LetterCoupleDetail
+              key={pathname}
+              coupleId={decodeURIComponent(pathname.replace(/^\/letter-couples\//, '').split('/')[0])}
+              navigate={navigate}
+            />
+          )}
           {pathname === '/users' && <Users />}
           {pathname.startsWith('/global-reach/country/') && (
             <CountryUserList
@@ -402,7 +418,7 @@ function App() {
               </button>
             </div>
           )}
-          {!['/call-health', '/question-engagement', '/users', '/global-reach', '/settings'].includes(pathname) && !pathname.startsWith('/global-reach/country/') && <Dashboard />}
+          {!['/call-health', '/question-engagement', '/letters', '/letter-couples', '/users', '/global-reach', '/settings'].includes(pathname) && !pathname.startsWith('/global-reach/country/') && !pathname.startsWith('/letter-couples/') && <Dashboard />}
         </Suspense>
       </main>
     </div>

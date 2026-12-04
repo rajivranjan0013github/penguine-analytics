@@ -2,17 +2,17 @@ import mongoose from 'mongoose';
 import { getCountryInfo } from '../../countryMapper.js';
 
 const REPORT_TIMEZONE = '+05:30';
-const DAY_MS = 24 * 60 * 60 * 1000;
+export const DAY_MS = 24 * 60 * 60 * 1000;
 const SUMMARY_CACHE_TTL_MS = 60 * 1000;
 const summaryCache = new Map();
 
-const clampDays = (value) => {
+export const clampDays = (value) => {
     const parsed = Number.parseInt(value, 10);
     if (!Number.isFinite(parsed) || parsed === 0) return 28;
     return Math.min(Math.max(parsed, 1), 365);
 };
 
-const startOfReportDay = (daysAgo = 0) => {
+export const startOfReportDay = (daysAgo = 0) => {
     const now = new Date();
     const reportNow = new Date(now.getTime() + (5.5 * 60 * 60 * 1000));
     reportNow.setUTCHours(0, 0, 0, 0);
@@ -20,7 +20,7 @@ const startOfReportDay = (daysAgo = 0) => {
     return new Date(reportNow.getTime() - (5.5 * 60 * 60 * 1000));
 };
 
-const dateKey = (date) => (
+export const dateKey = (date) => (
     new Date(date.getTime() + (5.5 * 60 * 60 * 1000)).toISOString().slice(0, 10)
 );
 
@@ -85,7 +85,7 @@ const dailyActivityPipeline = ({ startDate, dateField, coupleField, match = {}, 
     ];
 };
 
-const percentage = (numerator, denominator) => (
+export const percentage = (numerator, denominator) => (
     denominator > 0 ? Math.round((numerator / denominator) * 1000) / 10 : 0
 );
 
