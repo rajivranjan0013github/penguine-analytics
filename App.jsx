@@ -13,7 +13,8 @@ import {
   Video,
   MessageSquare,
   Mail,
-  Heart
+  Heart,
+  Images
 } from 'lucide-react';
 import { logout, verifyCredentials, verifySession } from './api';
 
@@ -26,6 +27,9 @@ const QuestionEngagement = lazy(() => import('./QuestionEngagement.jsx'));
 const Letters = lazy(() => import('./Letters.jsx'));
 const LetterCouples = lazy(() => import('./LetterCouples.jsx'));
 const LetterCoupleDetail = lazy(() => import('./LetterCoupleDetail.jsx'));
+const Memories = lazy(() => import('./Memories.jsx'));
+const MemoryCouples = lazy(() => import('./MemoryCouples.jsx'));
+const MemoryCoupleDetail = lazy(() => import('./MemoryCoupleDetail.jsx'));
 
 function App() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
@@ -188,6 +192,8 @@ function App() {
     { path: '/question-engagement', icon: MessageSquare, label: 'Questions' },
     { path: '/letters', icon: Mail, label: 'Letters' },
     { path: '/letter-couples', icon: Heart, label: 'Letter Couples' },
+    { path: '/memories', icon: Images, label: 'Memories' },
+    { path: '/memory-couples', icon: Heart, label: 'Memory Couples' },
     { path: '/global-reach', icon: Globe2, label: 'Demography' },
     { path: '/call-health', icon: Video, label: 'Call Health' },
     { path: '/settings', icon: Settings, label: 'Settings' },
@@ -398,6 +404,15 @@ function App() {
               navigate={navigate}
             />
           )}
+          {pathname === '/memories' && <Memories navigate={navigate} />}
+          {pathname === '/memory-couples' && <MemoryCouples navigate={navigate} />}
+          {pathname.startsWith('/memory-couples/') && (
+            <MemoryCoupleDetail
+              key={pathname}
+              coupleId={decodeURIComponent(pathname.replace(/^\/memory-couples\//, '').split('/')[0])}
+              navigate={navigate}
+            />
+          )}
           {pathname === '/users' && <Users />}
           {pathname.startsWith('/global-reach/country/') && (
             <CountryUserList
@@ -418,7 +433,7 @@ function App() {
               </button>
             </div>
           )}
-          {!['/call-health', '/question-engagement', '/letters', '/letter-couples', '/users', '/global-reach', '/settings'].includes(pathname) && !pathname.startsWith('/global-reach/country/') && !pathname.startsWith('/letter-couples/') && <Dashboard />}
+          {!['/call-health', '/question-engagement', '/letters', '/letter-couples', '/memories', '/memory-couples', '/users', '/global-reach', '/settings'].includes(pathname) && !pathname.startsWith('/global-reach/country/') && !pathname.startsWith('/letter-couples/') && !pathname.startsWith('/memory-couples/') && <Dashboard />}
         </Suspense>
       </main>
     </div>

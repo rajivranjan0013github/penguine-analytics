@@ -5,6 +5,7 @@ import { createHmac, timingSafeEqual } from 'crypto';
 import { getSummary, getTimezoneDistribution, getCallHealth, getQuestionEngagement } from './controllers/analyticsController.js';
 import { getUsers, getUserDetails } from './controllers/userController.js';
 import { getLetterAnalytics, getLetterCouples, getLetterCoupleDetails } from './controllers/letterController.js';
+import { getMemoryAnalytics, getMemoryCouples, getMemoryCoupleDetails } from './controllers/memoryController.js';
 
 dotenv.config();
 const MONGODB_URI = process.env.MONGODB_URI;
@@ -190,6 +191,9 @@ app.get('/api/analytics/questions', getQuestionEngagement);
 app.get('/api/analytics/letters', getLetterAnalytics);
 app.get('/api/analytics/letters/couples', getLetterCouples);
 app.get('/api/analytics/letters/couples/:coupleId', getLetterCoupleDetails);
+app.get('/api/analytics/memories', getMemoryAnalytics);
+app.get('/api/analytics/memories/couples', getMemoryCouples);
+app.get('/api/analytics/memories/couples/:coupleId', getMemoryCoupleDetails);
 app.get('/api/analytics/users', getUsers);
 app.get('/api/analytics/users/:id', getUserDetails);
 

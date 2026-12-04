@@ -105,6 +105,25 @@ export const fetchLetterCoupleDetails = async (coupleId) => {
     return res.json();
 };
 
+export const fetchMemoryAnalytics = async (days) => {
+    const res = await secureFetch(`/api/analytics/memories?days=${days}`);
+    if (!res.ok) throw new Error('Failed to fetch memory analytics');
+    return res.json();
+};
+
+export const fetchMemoryCouples = async ({ page = 1, limit = 20, search = '', sort = 'recent' } = {}) => {
+    const params = new URLSearchParams({ page, limit, search, sort });
+    const res = await secureFetch(`/api/analytics/memories/couples?${params}`);
+    if (!res.ok) throw new Error('Failed to fetch memory couples');
+    return res.json();
+};
+
+export const fetchMemoryCoupleDetails = async (coupleId) => {
+    const res = await secureFetch(`/api/analytics/memories/couples/${encodeURIComponent(coupleId)}`);
+    if (!res.ok) throw new Error('Failed to fetch couple memories');
+    return res.json();
+};
+
 export const fetchUsers = async (page = 1, limit = 15, search = '', country = '') => {
     let url = `/api/analytics/users?page=${page}&limit=${limit}&search=${encodeURIComponent(search)}`;
     if (country) {
